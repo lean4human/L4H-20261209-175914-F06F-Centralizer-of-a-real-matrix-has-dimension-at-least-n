@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175914-F06F-Centralizer-of-a-real-matrix-has-dimension-at-least-n",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every $n$ and every real $n\\times n$ matrix $A$, the centralizer $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ has real dimension $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$.",
+          "title": "Centralizer of a real matrix has dimension at least n",
+          "value": "It supplies the lower half of the centralizer–incidence sandwich that forces $m\\ge 2n-c$.\n\nView $\\mathbb R^n$ as a finitely generated torsion module over the PID $\\mathbb R[t]$ with $t$ acting by $A$; the centralizer is the module endomorphism ring. The cyclic decomposition then yields at least $n$ independent endomorphisms."
+        },
+        "zh": {
+          "statement": "对任意 $n$ 与任意实 $n\\times n$ 矩阵 $A$,中心化子 $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ 的实维数满足 $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$。",
+          "title": "实矩阵的中心化子维数至少为 n",
+          "value": "它提供了迫使 $m\\ge 2n-c$ 的“中心化子–关联矩阵”夹逼不等式的下半部分。\n\n把 $\\mathbb R^n$ 视为 PID $\\mathbb R[t]$ 上的有限生成挠模($t$ 作用为 $A$),中心化子即模自同态环。由循环分解可得至少 $n$ 个线性无关的自同态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 4244..4306 sha256 1345496f67b293e084d5a302064d2c388a01135d9a391809d46b71e97e6f0d42; quote_2: bytes 3999..4048 sha256 470f92b325d9c2cf6fd7cc86432dffe880910809dab4a1f9cff65a5c2b038f6d",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23904481\", \"current_version\": 3, \"doi\": \"10.5281/zenodo.23904482\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 92531, \"sha256\": \"9c9d372fc4c851fa947a403e952ecdb4c03e29d15950b4be56309fd910bae0ed\", \"url\": \"/api/v1/collected-papers/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/files/source?version=3\"}, \"work\": \"koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8\"}",
+        "revision": "e1684048ba668fd5a60303fd4d0023a8aa36879b",
+        "sha256": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0"
+      },
+      "state": "preparing",
+      "target_digest": "f65f518437df48ccee1a0139166d96e25fed6b1369e9c5083d717af1726dd960"
+    }
+  }
 }
