@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n$ and every real $n\\times n$ matrix $A$, the centralizer $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ has real dimension $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source §2: real centralizer $\\mathcal Z(A)=\\{F: AF=FA\\}$, as a real subspace of matrices.\ndef KOCentralizer {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :\n    Submodule ℝ (Matrix (Fin n) (Fin n) ℝ) :=\n  LinearMap.ker (LinearMap.mulLeft ℝ A - LinearMap.mulRight ℝ A)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), n ≤ Module.finrank ℝ (KOCentralizer A)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e1684048ba668fd5a60303fd4d0023a8aa36879b",
+  "reading": {
+    "en": {
+      "contribution": "View $\\mathbb R^n$ as a finitely generated torsion module over the PID $\\mathbb R[t]$ with $t$ acting by $A$; the centralizer is the module endomorphism ring. The cyclic decomposition then yields at least $n$ independent endomorphisms.",
+      "credit": "Proof written by Ma and Zhang; the source presents it as a classical linear-algebra fact and gives no citation.",
+      "motivation": "It supplies the lower half of the centralizer–incidence sandwich that forces $m\\ge 2n-c$.",
+      "statement": "For every $n$ and every real $n\\times n$ matrix $A$, the centralizer $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ has real dimension $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$.",
+      "title": "Centralizer of a real matrix has dimension at least n"
+    },
+    "zh": {
+      "contribution": "把 $\\mathbb R^n$ 视为 PID $\\mathbb R[t]$ 上的有限生成挠模($t$ 作用为 $A$),中心化子即模自同态环。由循环分解可得至少 $n$ 个线性无关的自同态。",
+      "credit": "证明由 Ma 与 Zhang 写出;原文将其视为经典线性代数事实,未给出引用。",
+      "motivation": "它提供了迫使 $m\\ge 2n-c$ 的“中心化子–关联矩阵”夹逼不等式的下半部分。",
+      "statement": "对任意 $n$ 与任意实 $n\\times n$ 矩阵 $A$,中心化子 $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ 的实维数满足 $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$。",
+      "title": "实矩阵的中心化子维数至少为 n"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175914-F06F-Centralizer-of-a-real-matrix-has-dimension-at-least-n",
+  "review_scope": {
+    "boundary_cases": "$n=0$ trivially included. Equality holds e.g. for nonderogatory $A$; scalar $A$ gives $n^2$.",
+    "correspondence": {
+      "conclusion": "$\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$.",
+      "correspondence": "`LinearMap.ker (LinearMap.mulLeft ℝ A - LinearMap.mulRight ℝ A)` is {F : A*F = F*A}, the real centralizer Z(A) of §2, taken as an ℝ-submodule of matrices. `n ≤ Module.finrank ℝ (KOCentralizer A)` for all n and all real A is exactly Lemma 2. Finrank is the true dimension here because the ambient space is finite-dimensional.",
+      "definitions": "$\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$, a real linear subspace of matrices.",
+      "hypotheses": "None.",
+      "reviewer": "site-review-tZvrY-xuV2v3KZ9CRrCJOFMNcPG95FaYSthl3lQ5k4o",
+      "scope": "Original curated target direct-c1aec73a0ff9c52d535ccee9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For every $n$ and every real $n\\times n$ matrix $A$, the centralizer $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ has real dimension $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$."
+    },
+    "dependencies": "Cyclic decomposition of finitely generated torsion modules over the PID $\\mathbb R[t]$.",
+    "domains": "$n\\in\\mathbb N$, $A\\in\\mathbb R^{n\\times n}$.",
+    "nonvacuity": "No hypotheses; e.g. $A=0$ gives $\\mathcal Z(A)$ of dimension $n^2\\ge n$.",
+    "preparer": "site-publication-e1684048ba668fd5a60303fd4d0023a8aa36879b",
+    "reviewer": "site-review-tZvrY-xuV2v3KZ9CRrCJOFMNcPG95FaYSthl3lQ5k4o",
+    "source_sha256": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0",
+    "target_digest": "f65f518437df48ccee1a0139166d96e25fed6b1369e9c5083d717af1726dd960"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 4244..4306 sha256 1345496f67b293e084d5a302064d2c388a01135d9a391809d46b71e97e6f0d42; quote_2: bytes 3999..4048 sha256 470f92b325d9c2cf6fd7cc86432dffe880910809dab4a1f9cff65a5c2b038f6d",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23904481\", \"current_version\": 3, \"doi\": \"10.5281/zenodo.23904482\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 92531, \"sha256\": \"9c9d372fc4c851fa947a403e952ecdb4c03e29d15950b4be56309fd910bae0ed\", \"url\": \"/api/v1/collected-papers/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/files/source?version=3\"}, \"work\": \"koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8\"}",
+    "revision": "e1684048ba668fd5a60303fd4d0023a8aa36879b",
+    "sha256": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0"
+  },
+  "source_digest": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0",
+  "sources": {
+    "README.md": {
+      "sha256": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source §2: real centralizer $\\mathcal Z(A)=\\{F: AF=FA\\}$, as a real subspace of matrices.\ndef KOCentralizer {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :\n    Submodule ℝ (Matrix (Fin n) (Fin n) ℝ) :=\n  LinearMap.ker (LinearMap.mulLeft ℝ A - LinearMap.mulRight ℝ A)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), n ≤ Module.finrank ℝ (KOCentralizer A)\n",
+    "state": "preparing",
+    "target_digest": "f65f518437df48ccee1a0139166d96e25fed6b1369e9c5083d717af1726dd960"
+  },
+  "target_id": "proposition"
+}
