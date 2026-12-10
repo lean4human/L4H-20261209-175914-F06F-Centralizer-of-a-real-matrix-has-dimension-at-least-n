@@ -24,6 +24,30 @@
           "value": "它提供了迫使 $m\\ge 2n-c$ 的“中心化子–关联矩阵”夹逼不等式的下半部分。\n\n把 $\\mathbb R^n$ 视为 PID $\\mathbb R[t]$ 上的有限生成挠模($t$ 作用为 $A$),中心化子即模自同态环。由循环分解可得至少 $n$ 个线性无关的自同态。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ trivially included. Equality holds e.g. for nonderogatory $A$; scalar $A$ gives $n^2$.",
+        "correspondence": {
+          "conclusion": "$\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$.",
+          "correspondence": "`LinearMap.ker (LinearMap.mulLeft ℝ A - LinearMap.mulRight ℝ A)` is {F : A*F = F*A}, the real centralizer Z(A) of §2, taken as an ℝ-submodule of matrices. `n ≤ Module.finrank ℝ (KOCentralizer A)` for all n and all real A is exactly Lemma 2. Finrank is the true dimension here because the ambient space is finite-dimensional.",
+          "definitions": "$\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$, a real linear subspace of matrices.",
+          "hypotheses": "None.",
+          "reviewer": "site-review-tZvrY-xuV2v3KZ9CRrCJOFMNcPG95FaYSthl3lQ5k4o",
+          "scope": "Original curated target direct-c1aec73a0ff9c52d535ccee9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For every $n$ and every real $n\\times n$ matrix $A$, the centralizer $\\mathcal Z(A)=\\{F\\in\\mathbb R^{n\\times n}: AF=FA\\}$ has real dimension $\\dim_{\\mathbb R}\\mathcal Z(A)\\ge n$."
+        },
+        "dependencies": "Cyclic decomposition of finitely generated torsion modules over the PID $\\mathbb R[t]$.",
+        "domains": "$n\\in\\mathbb N$, $A\\in\\mathbb R^{n\\times n}$.",
+        "evidence": {
+          "audit_sha256": "7b10a29645d777a2867c356a287e9e6e95cafa53efb00dd3a0dfba96cdc2c3f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff487c73729e6f518c79543c2de43558c793da94584d8d79dfa41b3503c5bf86"
+        },
+        "nonvacuity": "No hypotheses; e.g. $A=0$ gives $\\mathcal Z(A)$ of dimension $n^2\\ge n$.",
+        "preparer": "site-publication-e1684048ba668fd5a60303fd4d0023a8aa36879b",
+        "reviewer": "site-review-tZvrY-xuV2v3KZ9CRrCJOFMNcPG95FaYSthl3lQ5k4o",
+        "source_sha256": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0",
+        "target_digest": "f65f518437df48ccee1a0139166d96e25fed6b1369e9c5083d717af1726dd960"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "e1684048ba668fd5a60303fd4d0023a8aa36879b",
         "sha256": "b9bf21d3d496a23047adba49fae65fc6b08b8af34d042b44221231cb439d71b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f65f518437df48ccee1a0139166d96e25fed6b1369e9c5083d717af1726dd960"
     }
   }
